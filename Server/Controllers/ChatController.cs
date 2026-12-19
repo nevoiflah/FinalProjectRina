@@ -47,6 +47,11 @@ public class ChatController : ControllerBase
         {
             return BadRequest(new { error = ex.Message });
         }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Chat failed: {ex.Message}");
+            return StatusCode(502, new { error = "The AI service could not answer right now. Please try again." });
+        }
     }
     [HttpPost("end")]
     public async Task<IActionResult> EndSession([FromBody] ChatRequest? request)

@@ -17,7 +17,7 @@ except ImportError:
     _sentence_transformers_available = False
     logger.warning("sentence-transformers not installed — /embed will return 503. RAG falls back to keyword search.")
 
-api_key = os.getenv("OPENAI_API_KEY")
+api_key = (os.getenv("OPENAI_API_KEY") or "").strip()
 if not api_key:
     raise RuntimeError("OPENAI_API_KEY environment variable is not set")
 
@@ -183,7 +183,7 @@ GENERAL RULES
         return jsonify({"reply": reply})
 
     except Exception as e:
-        logger.error("Chat error: %s", e)
+        logger.error("Chat error: %s (cause: %r)", e, getattr(e, "__cause__", None))
         return jsonify({"error": str(e)}), 500
 
 @app.route('/distill', methods=['POST'])
