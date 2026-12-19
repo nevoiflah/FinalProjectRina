@@ -1,0 +1,10 @@
+# Netlify builds only the React client; the APIs run on Render.
+[build]
+  base = "Client"
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

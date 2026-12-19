@@ -1,0 +1,6 @@
+bin/
+obj/
+deploy-publish/
+AI_Service/
+appsettings.json
+*.sql
