@@ -16,7 +16,8 @@ public class OpenAiSpeechProvider : ISpeechProvider
     public OpenAiSpeechProvider(IConfiguration configuration, IHttpClientFactory httpClientFactory)
     {
         _httpClient = httpClientFactory.CreateClient();
-        _apiKey = configuration["OpenAI:ApiKey"] 
+        _apiKey = configuration["OpenAI:ApiKey"]
+            ?? configuration["OPENAI_API_KEY"]
             ?? throw new InvalidOperationException("OpenAI API key not configured");
         
         _httpClient.DefaultRequestHeaders.Authorization = 
